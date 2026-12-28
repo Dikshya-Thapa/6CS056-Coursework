@@ -22,4 +22,9 @@ class ScrapCategory extends Model
     {
         return $this->hasMany(Rate::class);
     }
+
+    public function pickupItems(): HasMany
+    {
+        return $this->hasMany(PickupItem::class);
+    }
 }

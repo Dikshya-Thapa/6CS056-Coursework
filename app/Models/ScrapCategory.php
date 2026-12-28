@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ScrapCategory extends Model
 {
@@ -16,4 +17,9 @@ class ScrapCategory extends Model
     protected $casts = [
         'is_active' => 'boolean',
     ];
+
+    public function rates(): HasMany
+    {
+        return $this->hasMany(Rate::class);
+    }
 }

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class PickupRequest extends Model
 {
@@ -38,5 +39,10 @@ class PickupRequest extends Model
     public function collector(): BelongsTo
     {
         return $this->belongsTo(User::class, 'collector_id');
+    }
+
+    public function items(): HasMany
+    {
+        return $this->hasMany(PickupItem::class);
     }
 }

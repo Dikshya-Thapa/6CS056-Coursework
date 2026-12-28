@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -45,5 +45,23 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // Pickup requests created by household users
+    public function pickupRequests(): HasMany
+    {
+        return $this->hasMany(
+            PickupRequest::class,
+            'household_id'
+        );
+    }
+
+    // Pickup requests assigned to scrap collectors
+    public function assignedPickups(): HasMany
+    {
+        return $this->hasMany(
+            PickupRequest::class,
+            'collector_id'
+        );
     }
 }

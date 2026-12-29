@@ -82,6 +82,19 @@
 
         </form>
 
+        <p class="text-center text-sm text-gray-600 mt-6">
+
+    Don't have an account?
+
+    <a href="{{ route('register') }}"
+       class="text-[#104C5C] font-semibold hover:underline">
+
+        Create Account
+
+    </a>
+
+</p>
+
     </div>
 
 </body>

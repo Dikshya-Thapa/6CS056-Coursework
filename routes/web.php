@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -9,6 +10,7 @@ Route::get('/', function () {
     );
 });
 
+// Guest routes
 Route::middleware('guest')->group(function () {
 
     Route::get('/login', [AuthController::class, 'showLogin'])
@@ -27,12 +29,37 @@ Route::middleware('guest')->group(function () {
 
 });
 
+// Authenticated routes
 Route::middleware('auth')->group(function () {
 
-    Route::view('/dashboard', 'dashboard')
+    Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('dashboard');
 
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
+
+    // Admin routes
+    Route::middleware('role:admin')->group(function () {
+
+        Route::view('/admin/dashboard', 'dashboard')
+            ->name('admin.dashboard');
+
+    });
+
+    // Household routes
+    Route::middleware('role:household')->group(function () {
+
+        Route::view('/household/dashboard', 'dashboard')
+            ->name('household.dashboard');
+
+    });
+
+    // Scrap Collector routes
+    Route::middleware('role:collector')->group(function () {
+
+        Route::view('/collector/dashboard', 'dashboard')
+            ->name('collector.dashboard');
+
+    });
 
 });

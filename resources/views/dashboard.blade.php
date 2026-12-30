@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Dashboard | Kabaadi</title>
@@ -9,7 +10,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-slate-100 min-h-screen p-8">
+<body class="bg-slate-100 min-h-screen p-4 md:p-8">
 
     <div class="max-w-4xl mx-auto bg-white rounded-xl shadow-sm p-8">
 
@@ -21,23 +22,37 @@
             Your role: {{ ucfirst(auth()->user()->role) }}
         </p>
 
+        <!-- Admin Management Buttons -->
+
         @if(auth()->user()->role === 'admin')
 
-    <div class="mt-6">
+            <div class="mt-6 flex flex-wrap gap-3">
 
-        <a href="{{ route('admin.collectors.index') }}"
-           class="inline-block bg-[#104C5C] text-white
-                  px-5 py-3 rounded-lg hover:bg-[#167787]">
+                <a href="{{ route('admin.collectors.index') }}"
+                   class="inline-block bg-[#104C5C] text-white
+                          px-5 py-3 rounded-lg hover:bg-[#167787]">
 
-            Manage Collectors
+                    Manage Collectors
 
-        </a>
+                </a>
 
-    </div>
+                <a href="{{ route('admin.scrap-categories.index') }}"
+                   class="inline-block bg-[#104C5C] text-white
+                          px-5 py-3 rounded-lg hover:bg-[#167787]">
 
-@endif
+                    Manage Categories
 
-        <form method="POST" action="{{ route('logout') }}" class="mt-6">
+                </a>
+
+            </div>
+
+        @endif
+
+        <!-- Logout -->
+
+        <form method="POST"
+              action="{{ route('logout') }}"
+              class="mt-6">
 
             @csrf
 

@@ -21,6 +21,22 @@
             Your role: {{ ucfirst(auth()->user()->role) }}
         </p>
 
+        @if(auth()->user()->role === 'admin')
+
+    <div class="mt-6">
+
+        <a href="{{ route('admin.collectors.index') }}"
+           class="inline-block bg-[#104C5C] text-white
+                  px-5 py-3 rounded-lg hover:bg-[#167787]">
+
+            Manage Collectors
+
+        </a>
+
+    </div>
+
+@endif
+
         <form method="POST" action="{{ route('logout') }}" class="mt-6">
 
             @csrf

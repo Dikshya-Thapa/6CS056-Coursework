@@ -21,7 +21,7 @@
         </h1>
 
         <p class="text-gray-500 mt-2 mb-6">
-            Create your household account
+             Create your Kabaadi account
         </p>
 
         <form method="POST" action="{{ route('register.store') }}">
@@ -73,6 +73,45 @@
                     </p>
                 @enderror
             </div>
+
+            <!-- Account Role -->
+<div class="mb-4">
+
+    <label for="role" class="block mb-2 font-medium">
+        Register As
+    </label>
+
+    <select
+        name="role"
+        id="role"
+        required
+        class="w-full border border-gray-300
+               rounded-lg p-3 bg-white"
+    >
+
+        <option value="household"
+            @selected(old('role', 'household') === 'household')>
+
+            Household User
+
+        </option>
+
+        <option value="collector"
+            @selected(old('role') === 'collector')>
+
+            Scrap Collector
+
+        </option>
+
+    </select>
+
+    @error('role')
+        <p class="text-red-600 text-sm mt-1">
+            {{ $message }}
+        </p>
+    @enderror
+
+</div>
 
             <!-- Password -->
             <div class="mb-4">

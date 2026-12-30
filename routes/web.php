@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Admin\CollectorController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
@@ -38,13 +39,23 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
-    // Admin routes
-    Route::middleware('role:admin')->group(function () {
+     // Admin routes
+Route::middleware('role:admin')->group(function () {
 
-        Route::view('/admin/dashboard', 'dashboard')
-            ->name('admin.dashboard');
+    Route::view('/admin/dashboard', 'dashboard')
+        ->name('admin.dashboard');
 
-    });
+    Route::get('/admin/collectors', [
+        CollectorController::class,
+        'index'
+    ])->name('admin.collectors.index');
+
+    Route::patch('/admin/collectors/{collector}/status', [
+        CollectorController::class,
+        'updateStatus'
+    ])->name('admin.collectors.updateStatus');
+
+});
 
     // Household routes
     Route::middleware('role:household')->group(function () {

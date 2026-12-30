@@ -54,11 +54,21 @@ Route::middleware('auth')->group(function () {
 
     });
 
-    // Scrap Collector routes
+    // Collector routes
     Route::middleware('role:collector')->group(function () {
 
-        Route::view('/collector/dashboard', 'dashboard')
-            ->name('collector.dashboard');
+        Route::view(
+            '/collector/approval',
+            'collector.approval'
+        )->name('collector.approval');
+
+        Route::middleware('collector.approved')
+            ->group(function () {
+
+                Route::view('/collector/dashboard', 'dashboard')
+                    ->name('collector.dashboard');
+
+            });
 
     });
 

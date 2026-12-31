@@ -23,7 +23,7 @@
                 Kabaadi Admin
             </a>
 
-            <nav class="flex items-center gap-4">
+            <nav class="flex flex-wrap items-center gap-4">
 
                 <a href="{{ route('admin.dashboard') }}"
                    class="hover:underline">
@@ -35,13 +35,24 @@
                     Collectors
                 </a>
 
+                <a href="{{ route('admin.scrap-categories.index') }}"
+                   class="hover:underline">
+                    Categories
+                </a>
+
+                <a href="{{ route('admin.rates.index') }}"
+                   class="hover:underline">
+                    Rates
+                </a>
+
                 <form method="POST"
                       action="{{ route('logout') }}">
 
                     @csrf
 
                     <button type="submit"
-                            class="bg-red-600 px-4 py-2 rounded-lg">
+                            class="bg-red-600 hover:bg-red-700
+                                   px-4 py-2 rounded-lg">
                         Logout
                     </button>
 

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CollectorController;
+use App\Http\Controllers\Admin\RateController;
 use App\Http\Controllers\Admin\ScrapCategoryController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
@@ -57,12 +58,17 @@ Route::middleware('auth')->group(function () {
             'updateStatus'
         ])->name('admin.collectors.updateStatus');
 
-        // Scrap category CRUD
+        // Scrap category and rate management
         Route::prefix('admin')->name('admin.')->group(function () {
 
             Route::resource(
                 'scrap-categories',
                 ScrapCategoryController::class
+            )->except(['show']);
+
+            Route::resource(
+                'rates',
+                RateController::class
             )->except(['show']);
 
         });
@@ -85,13 +91,12 @@ Route::middleware('auth')->group(function () {
             'collector.approval'
         )->name('collector.approval');
 
-        Route::middleware('collector.approved')
-            ->group(function () {
+        Route::middleware('collector.approved')->group(function () {
 
-                Route::view('/collector/dashboard', 'dashboard')
-                    ->name('collector.dashboard');
+            Route::view('/collector/dashboard', 'dashboard')
+                ->name('collector.dashboard');
 
-            });
+        });
 
     });
 

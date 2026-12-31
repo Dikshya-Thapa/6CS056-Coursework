@@ -41,6 +41,13 @@
                           px-5 py-3 rounded-lg hover:bg-[#167787]">
 
                     Manage Categories
+                    <a href="{{ route('admin.rates.index') }}"
+   class="inline-block bg-[#104C5C] text-white
+          px-5 py-3 rounded-lg hover:bg-[#167787]">
+
+    Manage Rates
+
+</a>
 
                 </a>
 
